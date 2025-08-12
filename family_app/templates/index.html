@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Family Info Management</title>
+  {% load static %}
+  {% load bootstrap5 %}
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+  
+  <meta name="csrf-token" content="{{ csrf_token }}">
+
+  <link rel="stylesheet" href="{% static 'style1.css' %}">
+  <!--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+</head>
+<body class="container mt-5">
+  <div class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by house/father/mother/child">
+    </div>
+    <div class="col-md-3">
+        <select id="villageFilter" class="form-control">
+            <option value="">All Villages</option>
+            <!-- dynamically filled -->
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select id="sortOption" class="form-control">
+            <option value="">Sort by</option>
+            <option value="house_number_asc">House Number ↑</option>
+            <option value="house_number_desc">House Number ↓</option>
+            <option value="father_name_asc">Father Name ↑</option>
+            <option value="father_name_desc">Father Name ↓</option>
+            <option value="mother_name_asc">Mother Name ↑</option>
+            <option value="mother_name_desc">Mother Name ↓</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" onclick="loadHouses()">Apply</button>
+    </div>
+  </div>
+
+
+  <h2 class="mb-4 text-success"> GET Family Info</h2>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr class="table-success">
+        <th>ID</th>
+        <th>House Number</th>
+        <th>Village</th>
+        <th>ph.no</th>
+        <th>Father</th>
+        <th>father age</th>
+        <th>Mother</th>
+        <th>mother age </th>
+        <th>Children</th>
+      </tr>
+    </thead>
+    <tbody id="houseList">
+      <!-- Data will be filled here -->
+    </tbody>
+  </table>
+
+
+
+  
+  <h4 class="mt-5 text-primary"> POST New House</h4>
+  <form id="addHouseForm" class="row g-3 mb-4 text-primary">
+    <div class="col-md-4">
+      <label for="houseNumber" class="form-label">House Number</label>
+      <input type="text" class="form-control" id="houseNumber" required>
+    </div>
+    <div class="col-md-4">
+      <label for="village" class="form-label">Village</label>
+      <input type="text" class="form-control" id="village" required>
+    </div>
+    <div class="col-md-4">
+      <label for="phoneNumber" class="form-label">Phone Number</label>
+      <input type="text" class="form-control" id="phoneNumber" required>
+    </div>
+    <div class="col-md-6">
+      <label for="fatherName" class="form-label">Father's Name</label>
+      <input type="text" class="form-control" id="fatherName" required>
+    </div>
+    <div class="col-md-6">
+      <label for="fatherAge" class="form-label">Father's Age</label>
+      <input type="number" class="form-control" id="fatherAge" required>
+    </div>
+    <div class="col-md-6">
+      <label for="motherName" class="form-label">Mother's Name</label>
+      <input type="text" class="form-control" id="motherName" required>
+    </div>
+    <div class="col-md-6">
+      <label for="motherAge" class="form-label">Mother's Age</label>
+      <input type="number" class="form-control" id="motherAge" required>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Add House</button>
+    </div>
+  </form>
+
+  <!--  Script moved to the bottom -->
+  <script src="{% static 'javascript1.js' %}"></script>
+
+
+<form style="display:none;">
+    {% csrf_token %}
+</form> 
+</body>
+</html>

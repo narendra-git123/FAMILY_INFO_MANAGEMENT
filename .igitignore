@@ -1,0 +1,47 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# Django & local settings
+*.sqlite3
+db.sqlite3
+*.log
+*.pot
+*.pyc
+
+# IDE specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment & secret files
+.env
+*.env
+
+# Static & media files (optional if generated automatically)
+staticfiles/
+media/
+
+# Compiled files
+*.egg
+*.egg-info/
+dist/
+build/
+
+# MySQL dumps or backups
+*.sql
+*.sql.gz
